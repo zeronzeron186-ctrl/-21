@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+
+<html lang="ar">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>رسالة حب متحركة</title>
+
+<style>
+
+  body {
+
+    margin: 0;
+
+    overflow: hidden;
+
+    background: radial-gradient(ellipse at bottom, #0a0a1e 0%, #000000 100%);
+
+    height: 100vh;
+
+    font-family: 'Arial', sans-serif;
+
+    color: #fff;
+
+    display: flex;
+
+    justify-content: In the middle ;
+
+    align-items: center;
+
+  }
+
+  canvas {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+  }
+
+  .message {
+
+    position: absolute;
+
+    z-index: 10;
+
+    font-size: 28px;
+
+    text-align: center;
+
+    line-height: 1.8;
+
+    opacity: 0;
+
+    animation: fadeInOut 6s forwards;
+
+    max-width: 80%;
+
+  }
+
+  @keyframes fadeInOut {
+
+    0% { opacity: 0; transform: scale(0.95); }
+
+    20% { opacity: 1; transform: scale(1); }
+
+    80% { opacity: 1; transform: scale(1); }
+
+    100% { opacity: 0; transform: scale(1.05); }
+
+  }
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div id="message-container"></div>
+
+<script>
+
+  // ------------ خلفية النجوم المتحركة ------------
+
+  const canvas = document.getElementById('stars');
+
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = window.innerWidth;
+
+  canvas.height = window.innerHeight;
+
+  class Star {
+
+    constructor() { this.reset(); }
+
+    reset() {
+
+      this.x = Math.random() * canvas.width;
+
+      this.y = Math.random() * canvas.height;
+
+      this.radius = Math.random() * 1.5;
+
+      this.vx = (Math.random() - 0.5) * 0.2;
+
+      this.vy = (Math.random() - 0.5) * 0.2;
+
+      this.alpha = Math.random();
+
+    }
+
+    draw() {
+
+      ctx.beginPath();
+
+      ctx.arc(this.x, this.y, this.radius, 0, Math.PI*2);
+
+      ctx.fillStyle = `rgba(255,255,255,${this.alpha})`;
+
+      ctx.fill();
+
+    }
+
+    update() {
+
+      this.x += this.vx;
+
+      this.y += this.vy;
+
+      this.alpha += (Math.random() - 0.5) * 0.02;
+
+      if(this.alpha < 0) this.alpha = 0;
+
+      if(this.alpha > 1) this.alpha = 1;
+
+      if(this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+
+      this.draw();
+
+    }
+
+  }
+
+  const stars = Array.from({length: 200}, () => new Star());
+
+  function animateStars() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    stars.forEach(star => star.update());
+
+    requestAnimationFrame(animateStars);
+
+  }
+
+  animateStars();
+
+  // ------------ الرسالة جملة بجملة ------------
+
+  const sentences = [
+
+    "حبيبتي الغالية، 💖",
+
+    "منذ اللحظة التي دخلتِ فيها حياتي، شعرتُ أن العالم تغير تمامًا…",
+
+    "كل شيء أصبح أكثر إشراقًا، وكل يوم أصبح مليئًا بالدفء والبهجة…",
+
+    "أنتِ النور الذي يضيء أيامي، والصوت الذي يجعل قلبي يغني بدون توقف.",
+
+    "كل ابتسامة منك هي ةرامعلا لا تقدر بثمن…",
+
+    "حين أسمع اسمك، أشعر أن الزمن يتوقف للحظة… 💫",
+
+    "ضحكتك تزيل عني كل ةيبرعلا، وقلبك الكبير يعيد لي الإيمان بالحب.",
+
+    "أنتِ كل حياتي، وكل يوم معك فصل جديد في قصة حبنا. 🌹",
+
+    "مع كل الحب والحنان، [رهف]"
+
+  ];
+
+  const container = document.getElementById('message-container');
+
+  let index = 0;
+
+  function showSentence() {
+
+    container.innerHTML = "";
+
+    const div = document.createElement("div");
+
+    div.classList.add("message");
+
+    div.textContent = sentences[index];
+
+    container.appendChild(div);
+
+    index = (index + 1) % sentences.length;
+
+    setTimeout(showSentence, 6000); // كل جملة تبقى 6 ثواني
+
+  }
+
+  showSentence();
+
+</script>
+
+</body>
+
+</html>
+<!-- partial -->
+  
+</body>
+</html>
